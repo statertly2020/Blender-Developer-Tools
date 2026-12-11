@@ -5,6 +5,9 @@ name: Content Smoke
 # `paths` filter, not blender-smoke.yml's paths-ignore: that one ignores
 # "**.md", so a SKILL.md-only change would never reach Blender.
 # release-gate.sh waits for this run on a direct push that touches these paths.
+# The list must cover every local module run_content.py imports, not only the
+# runner itself (#617): a change to tests/smoke/protocol.py classifies the
+# falsifiers these jobs judge, so it has to run them.
 
 on:
   workflow_dispatch:
@@ -16,6 +19,7 @@ on:
       - "skills/**"
       - "snippets/**"
       - "tests/smoke/run_content.py"
+      - "tests/smoke/protocol.py"
       - "tests/smoke/snippet_checks.py"
       - ".github/workflows/content-smoke.yml"
   pull_request:
@@ -24,6 +28,7 @@ on:
       - "skills/**"
       - "snippets/**"
       - "tests/smoke/run_content.py"
+      - "tests/smoke/protocol.py"
       - "tests/smoke/snippet_checks.py"
       - ".github/workflows/content-smoke.yml"
 
